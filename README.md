@@ -64,9 +64,35 @@ Download the embedding model automatically by running the application.
 
 ## 7. Running the Application
 
-From the project directory:
 
-python app.py
+## 7. Running the Application
+
+### Start the RAG backend and Streamlit frontend
+
+Make sure Ollama is installed and the model is available:
+
+```bash
+ollama pull llama3.2:1b
+```
+
+Install project dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the Streamlit application:
+
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+Open the local URL displayed in the terminal, usually:
+
+```text
+http://localhost:8501
+```
+
 
 ## 8. Running Retrieval Evaluation
 
