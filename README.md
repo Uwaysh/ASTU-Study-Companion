@@ -75,3 +75,52 @@ python -m src.evaluation
 ## 9. Conclusion
 
 The ASTU Study Companion demonstrates how Retrieval-Augmented Generation can connect academic documents with a local language model to provide document-grounded study assistance.
+## Running the Streamlit Web App
+
+### Requirements
+- Python 3.14
+- Ollama installed
+- The `llama3.2:1b` model downloaded
+- Project dependencies installed
+
+### Installation
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+### Start the application
+
+Run:
+
+```powershell
+python -m streamlit run streamlit_app.py
+```
+
+Open the local URL shown in the terminal, usually:
+
+`http://localhost:8501`
+
+### Lecture Materials
+
+Place your PDF and PPTX lecture materials inside the `data` folder.
+
+The application uses the RAG index to retrieve relevant lecture information and generate answers.
+
+### Project Structure
+
+- `app.py` — RAG index creation and loading
+- `streamlit_app.py` — Streamlit user interface
+- `src/rag_backend.py` — Backend functions
+- `src/retrieval.py` — Retrieval and prompt configuration
+- `src/evaluation.py` — Retrieval evaluation
+- `data/` — Lecture materials
+- `storage/` — Persisted RAG index
