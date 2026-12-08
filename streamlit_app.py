@@ -26,37 +26,36 @@ st.write(
 
 st.divider()
 
+# Student question
 question = st.text_input(
     "Ask a question about your lecture materials:",
     placeholder="Example: What is a signal?"
 )
 
+# Ask button
 if st.button("Ask", type="primary"):
     if question.strip():
-
         try:
             with st.spinner("Searching your lecture materials..."):
-
                 query_engine = load_rag_engine()
+
                 answer, sources = ask_question(
                     query_engine,
                     question
                 )
 
+            # Display answer
             st.subheader("Answer")
             st.write(answer)
 
+            # Display sources
             st.divider()
             st.subheader("📖 Sources")
 
             if sources:
                 for source in sources:
-                    st.write(
-                        f"**Document:** {source['filename']}"
-                    )
-                    st.write(
-                        f"**Page:** {source['page']}"
-                    )
+                    st.write(f"**Document:** {source['filename']}")
+                    st.write(f"**Page:** {source['page']}")
                     st.divider()
             else:
                 st.info("No source documents were returned.")
