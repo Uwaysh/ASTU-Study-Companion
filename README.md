@@ -1,11 +1,12 @@
-
 # ASTU Study Companion
 
 ## 1. Project Overview
 
-ASTU Study Companion is a Retrieval-Augmented Generation (RAG) application designed to help students study using their lecture materials.
+ASTU Study Companion is an AI-powered academic study assistant that combines **Retrieval-Augmented Generation (RAG)** and **AI Agent technology** to help students study using their university lecture materials.
 
-It retrieves relevant information from uploaded academic documents and generates answers using a locally running language model.
+The system retrieves relevant information from uploaded academic documents and generates answers using a locally running language model through Ollama.
+
+The project includes an original RAG-based application with a Streamlit web interface and an AI Study Agent that provides an interactive terminal-based experience.
 
 ## 2. Technologies Used
 
@@ -16,8 +17,11 @@ It retrieves relevant information from uploaded academic documents and generates
 - Hugging Face
 - BAAI/bge-small-en-v1.5
 - PyTorch
+- Streamlit
 
 ## 3. Main Features
+
+### RAG Features
 
 - PDF and PowerPoint document ingestion
 - Text extraction and chunking
@@ -27,7 +31,18 @@ It retrieves relevant information from uploaded academic documents and generates
 - Source document and page references
 - Retrieval evaluation
 
+### AI Agent Features
+
+- Ask questions about ASTU lecture materials
+- Receive simple academic explanations
+- Ask follow-up questions
+- Use tools to retrieve relevant lecture information
+- Check saved study progress
+- Interactive terminal-based interface
+
 ## 4. RAG Architecture
+
+The RAG system follows these steps:
 
 1. Document loading
 2. Text extraction
@@ -40,113 +55,27 @@ It retrieves relevant information from uploaded academic documents and generates
 9. Source attribution
 10. Retrieval evaluation
 
-## 5. Project Structure
+## 5. AI Agent Architecture
 
-- data/: Academic lecture documents
-- storage/: Persisted vector index
-- src/: Retrieval, evaluation, and testing modules
-- app.py: Main application
-- requirements.txt: Python dependencies
+The AI Agent extends the existing RAG system using LlamaIndex Agent workflows.
 
-## 6. Installation
+Its main components include:
 
-Install Python and Ollama.
+1. User question input
+2. Agent reasoning and tool selection
+3. Retrieval of relevant ASTU lecture information
+4. Context-based answer generation
+5. Follow-up conversation support
+6. Study progress retrieval
 
-Install Python dependencies:
+The Agent uses the existing academic knowledge base instead of requiring a completely separate document index.
 
-pip install -r requirements.txt
-
-Download the language model:
-
-ollama pull llama3.2:1b
-
-Download the embedding model automatically by running the application.
-
-## 7. Running the Application
-
-
-## 7. Running the Application
-
-### Start the RAG backend and Streamlit frontend
-
-Make sure Ollama is installed and the model is available:
-
-```bash
-ollama pull llama3.2:1b
-```
-
-Install project dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the Streamlit application:
-
-```bash
-python -m streamlit run streamlit_app.py
-```
-
-Open the local URL displayed in the terminal, usually:
+## 6. Project Structure
 
 ```text
-http://localhost:8501
-```
-
-
-## 8. Running Retrieval Evaluation
-
-python -m src.evaluation
-
-## 9. Conclusion
-
-The ASTU Study Companion demonstrates how Retrieval-Augmented Generation can connect academic documents with a local language model to provide document-grounded study assistance.
-## Running the Streamlit Web App
-
-### Requirements
-- Python 3.14
-- Ollama installed
-- The `llama3.2:1b` model downloaded
-- Project dependencies installed
-
-### Installation
-
-Activate the virtual environment:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```powershell
-pip install -r requirements.txt
-```
-
-### Start the application
-
-Run:
-
-```powershell
-python -m streamlit run streamlit_app.py
-```
-
-Open the local URL shown in the terminal, usually:
-
-`http://localhost:8501`
-
-### Lecture Materials
-
-Place your PDF and PPTX lecture materials inside the `data` folder.
-
-The application uses the RAG index to retrieve relevant lecture information and generate answers.
-
-### Project Structure
-
-- `app.py` — RAG index creation and loading
-- `streamlit_app.py` — Streamlit user interface
-- `src/rag_backend.py` — Backend functions
-- `src/retrieval.py` — Retrieval and prompt configuration
-- `src/evaluation.py` — Retrieval evaluation
-- `data/` — Lecture materials
-- `storage/` — Persisted RAG index
+ASTU_Study_Companion/
+│
+├── data/                    # Academic lecture documents
+├── storage/                 # Persisted vector index
+│
+├── src
