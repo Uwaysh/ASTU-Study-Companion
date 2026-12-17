@@ -1,81 +1,108 @@
-# ASTU Study Companion
+# 📚 ASTU Study Companion
 
-## 1. Project Overview
+### AI-Powered Academic Study Assistant
 
-ASTU Study Companion is an AI-powered academic study assistant that combines **Retrieval-Augmented Generation (RAG)** and **AI Agent technology** to help students study using their university lecture materials.
+ASTU Study Companion is a locally running AI academic assistant designed to help ASTU students understand their lecture materials through **Retrieval-Augmented Generation (RAG)** and AI Agent technology.
 
-The system retrieves relevant information from uploaded academic documents and generates answers using a locally running language model through Ollama.
+The system retrieves relevant information from uploaded ASTU lecture documents and uses a local language model to generate answers and explanations.
 
-The project includes an original RAG-based application with a Streamlit web interface and an AI Study Agent that provides an interactive terminal-based experience.
+## ✨ Features
 
-## 2. Technologies Used
+- **RAG Integration:** Retrieves relevant information from ASTU lecture materials.
+- **AI Agent Mode:** Uses an AI agent to understand requests and select appropriate tools.
+- **Academic Assistance:** Provides explanations of concepts from lecture notes.
+- **Conversation Context:** Maintains context across questions.
+- **Study Progress:** Supports reading and saving quiz progress, with confirmation before saving.
+- **Local AI Processing:** Uses Ollama to run the language model locally.
+
+## 🛠️ Technologies Used
 
 - Python
 - LlamaIndex
 - Ollama
-- Llama 3.2 1B
-- Hugging Face
+- Llama 3.2 (1B)
+- Hugging Face Embeddings
 - BAAI/bge-small-en-v1.5
-- PyTorch
-- Streamlit
 
-## 3. Main Features
-
-### RAG Features
-
-- PDF and PowerPoint document ingestion
-- Text extraction and chunking
-- Semantic search using embeddings
-- Persistent vector indexing
-- Context-based AI answer generation
-- Source document and page references
-- Retrieval evaluation
-
-### AI Agent Features
-
-- Ask questions about ASTU lecture materials
-- Receive simple academic explanations
-- Ask follow-up questions
-- Use tools to retrieve relevant lecture information
-- Check saved study progress
-- Interactive terminal-based interface
-
-## 4. RAG Architecture
-
-The RAG system follows these steps:
-
-1. Document loading
-2. Text extraction
-3. Text chunking
-4. Embedding generation
-5. Vector indexing
-6. Persistent storage
-7. Semantic retrieval
-8. Answer generation
-9. Source attribution
-10. Retrieval evaluation
-
-## 5. AI Agent Architecture
-
-The AI Agent extends the existing RAG system using LlamaIndex Agent workflows.
-
-Its main components include:
-
-1. User question input
-2. Agent reasoning and tool selection
-3. Retrieval of relevant ASTU lecture information
-4. Context-based answer generation
-5. Follow-up conversation support
-6. Study progress retrieval
-
-The Agent uses the existing academic knowledge base instead of requiring a completely separate document index.
-
-## 6. Project Structure
+## 📂 Project Structure
 
 ```text
 ASTU_Study_Companion/
 │
-├── data/                    # Academic lecture documents
-├── storage/                 # Persisted vector index
+├── data/                 # ASTU lecture documents
+├── storage/              # Saved vector index
+├── src/
+│   ├── retrieval.py      # RAG retrieval system
+│   ├── rag_backend.py    # RAG backend
+│   └── study_agent.py    # AI agent and tools
 │
-├── src
+├── agent_app.py          # Terminal Agent Mode
+├── app.py                # Original RAG application
+├── requirements.txt      # Python dependencies
+├── progress.json         # Saved study progress (created when needed)
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Install Python
+
+Install Python and create a virtual environment inside the project folder.
+
+### 2. Activate the environment
+
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+### 4. Install Ollama
+
+Install Ollama and make sure the required model is available:
+
+```powershell
+ollama pull llama3.2:1b
+```
+
+### 5. Run Agent Mode
+
+Start the application:
+
+```powershell
+python agent_app.py
+```
+
+Wait until the ASTU knowledge base and agent tools finish loading.
+
+## 💬 Example Questions
+
+- What is a signal according to my ASTU lecture notes?
+- Explain continuous-time and discrete-time signals.
+- Give examples of signals.
+- Explain a topic in three simple sentences.
+- Show my saved study progress.
+
+## 🎯 Project Objective
+
+The main objective is to develop an AI-powered academic assistant that helps students interact with their lecture materials, retrieve relevant information, and understand difficult academic concepts more easily.
+
+## 🔮 Future Improvements
+
+- Improve answer accuracy and relevance.
+- Strengthen conversation memory.
+- Improve AI tool selection.
+- Add a more advanced user interface.
+- Improve study progress tracking.
+
+## 👨‍💻 Project
+
+**ASTU Study Companion**
+
+An academic AI assistant built using Retrieval-Augmented Generation and AI Agent technology.
