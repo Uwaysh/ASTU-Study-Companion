@@ -2,66 +2,75 @@
 import streamlit as st
 from src.rag_backend import get_query_engine, ask_question
 
-# Page configuration
 st.set_page_config(
     page_title="ASTU Study Companion",
     page_icon="📚",
-    layout="wide"
+    layout="centered"
 )
 
-# Load the RAG engine only once
-@st.cache_resource
-def load_rag_engine():
-    return get_query_engine()
-
-# App interface
 st.title("📚 ASTU Study Companion")
 st.subheader("Your AI-powered academic study assistant")
 
 st.write(
-    "Ask questions about your ASTU lecture materials. "
-    "The assistant will retrieve relevant information "
-    "and generate an answer based on your documents."
+    "Ask questions about your ASTU lecture materials "
+    "and get simple academic explanations."
 )
 
-st.divider()
+with st.sidebar:
+    st.title("About")
+    st.write("ASTU Study Companion")
+    st.write("Powered by LlamaIndex and Ollama.")
+    st.write("- ASTU lecture retrieval")
+    st.write("- Academic question answering")
 
-# Student question
-question = st.text_input(
-    "Ask a question about your lecture materials:",
-    placeholder="Example: What is a signal?"
-)
+@st.cache_resource
+def load_rag():
+    return get_query_engine()
 
-# Ask button
-if st.button("Ask", type="primary"):
-    if question.strip():
-        try:
-            with st.spinner("Searching your lecture materials..."):
-                query_engine = load_rag_engine()
+try:
+    query_engine = load_rag()
+    st.success("ASTU Knowledge Base Ready")
 
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
+
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    question = st.chat_input(
+        "Ask a question about your ASTU notes..."
+    )
+
+    if question:
+        st.session_state.messages.append(
+            {"role": "user", "content": question}
+        )
+
+        with st.chat_message("user"):
+            st.markdown(question)
+
+        with st.chat_message("assistant"):
+            with st.spinner("Searching your ASTU notes..."):
                 answer, sources = ask_question(
-                    query_engine,
-                    question
+                    query_engine, question
                 )
 
-            # Display answer
-            st.subheader("Answer")
-            st.write(answer)
+                st.markdown(answer)
 
-            # Display sources
-            st.divider()
-            st.subheader("📖 Sources")
+                if sources:
+                    with st.expander("Sources"):
+                        for source in sources:
+                            st.write(
+                                f"- {source['filename']}, "
+                                f"Page {source['page']}"
+                            )
 
-            if sources:
-                for source in sources:
-                    st.write(f"**Document:** {source['filename']}")
-                    st.write(f"**Page:** {source['page']}")
-                    st.divider()
-            else:
-                st.info("No source documents were returned.")
+        st.session_state.messages.append(
+            {"role": "assistant", "content": answer}
+        )
 
-        except Exception as e:
-            st.error(f"Something went wrong: {e}")
+except Exception as error:
+    st.error(f"Could not start ASTU Study Companion: {error}")
 
-    else:
         st.warning("Please enter a question.")
